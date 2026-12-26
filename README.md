@@ -23,8 +23,9 @@
 
 > [!TIP]
 > Depending on your KernelSU / KernelSU Next setup and mount backend, the module may require a proper mount layer:
-> [![HybridMount](https://img.shields.io/badge/Mount-HybridMount-1a73e8?style=for-the-badge)](https://github.com/wr3yx1is/AlwaysHigh-endocked)
-> [![OverlayFS](https://img.shields.io/badge/Mount-OverlayFS-1a73e8?style=for-the-badge)](https://github.com/wr3yx1is/AlwaysHigh-endocked)
+> [![HybridMount](https://img.shields.io/badge/Mount-HybridMount-1a73e8?style=for-the-badge)](https://github.com/HybridMount/HybridMount)
+> [![OverlayFS](https://img.shields.io/badge/Mount-OverlayFS-1a73e8?style=for-the-badge)](https://docs.kernel.org/filesystems/overlayfs.html)
+
 
 ## Installation
 
