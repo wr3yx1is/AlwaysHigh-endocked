@@ -1,41 +1,40 @@
+<div align="center">
+
 # AlwaysHigh-endocked
 
-**AlwaysHigh-endocked** is a systemless Android root module crafted by **@wreyxis** for **KernelSU / KernelSU Next** (with compatibility notes for **APatch** and **Magisk** environments), designed to unlock higher-tier visual, graphics, display, charging, and haptic capabilities while pairing them with a **Vector LSPosed-inspired WebUI**. Instead of replacing core system APKs directly inside a `system/` overlay, the module focuses on runtime and boot-time property/setting tuning (`resetprop` and `settings put`), persistent configuration via `config.sh`, an interactive `webroot/index.html` control panel, and a guided `customize.sh` installer.
+### A root module for all features
 
-## Overview
+<sub>enabling the things Xiaomi is stingy about</sub>
 
-Modern Android skins and OEM builds frequently gate UI smoothness, visual effects, lockscreen features, manual camera controls, and charging profiles behind conservative device tiers or regional/model flags. **AlwaysHigh-endocked** centralizes these toggles in one place so users can inspect and adjust their configuration without manually editing shell scripts on every boot.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Root](https://img.shields.io/badge/Root-KernelSU%20%7C%20KernelSU%20Next-4fd8eb.svg)](https://github.com/wr3yx1is/AlwaysHigh-endocked)
+[![Releases](https://img.shields.io/badge/Releases-v1.0.0-2e7d32.svg)](https://github.com/wr3yx1is/AlwaysHigh-endocked/releases)
+[![Author](https://img.shields.io/badge/Author-%40wr3yx1is-6750a4.svg)](https://t.me/wr3yx1is)
 
-## Key Features
+</div>
 
-### 1. Performance & Graphics Tuning
-- **Device Level (`DeviceLevelList`):** Configures the system tier string (`v:1,c:X,g:Y`) controlling animation, texture, and UI bucketing. In the WebUI, this is exposed through **Material Design 3 Expressive** dotted sliders for CPU (`c`) and GPU (`g`) tiers alongside a live badge preview.
-- **High-End Mode (`HIGH_END`):** Applies flagship-oriented visual and compute-tier properties (`persist.sys.advanced_visual_release`, `persist.sys.computility.cpulevel`, `persist.sys.computility.gpulevel`, and low-RAM flag overrides).
-- **Window Blur (`WINDOW_BLUR`):** Toggles background blur support properties (`persist.sys.background_blur_supported`, `ro.miui.backdrop_sampling_enabled`) and the global `disable_window_blurs` setting.
-- **Unlock Scrolling & Refresh Rate (`UNLOCK_FPS`):** Adjusts display refresh-rate properties and settings (`min_refresh_rate`, `peak_refresh_rate`, `ro.vendor.display.dynamic_fps`) to reduce aggressive per-app frame caps.
+## Introduction
 
-### 2. Flagship & OEM Features
-- **Always-On Display (`AOD_ENABLE`):** Configures AOD support properties (`ro.vendor.display.aod_support`, `persist.vendor.display.aod_support`) and `aod_mode` in secure settings.
-- **Super Wallpapers & Depth (`SUPER_WALLPAPER`):** Sets properties associated with 3D Super Wallpaper support and lockscreen depth effects (`ro.miui.support_super_wallpaper`, `persist.sys.wallpaper.depth_effect`).
-- **Camera Pro Mode (`CAM_PRO`):** Exposes auxiliary/pro camera properties (`persist.vendor.camera.expose.aux`, `persist.sys.camera.pro_mode`).
+**AlwaysHigh-endocked** is a systemless Android root module crafted by **@wreyxis** for **KernelSU / KernelSU Next**, designed to unlock higher-tier visual, graphics, display, charging, and haptic capabilities while pairing them with a Vector-inspired WebUI.
 
-### 3. Power & Haptics
-- **Full Charging Wattage (`FAST_CHARGE`):** Sets charging-related properties (`persist.sys.chg.fast`, `persist.vendor.chg.max_watt_unlock`).
-- **Soft Tactile Haptics (`RICH_HAPTICS`):** Configures haptic motor/level properties (`ro.vendor.haptic.level`, `persist.sys.haptic.on`, `sys.haptic.motor`) and `haptic_feedback_enabled`.
+## Compatibility
 
-### 4. Vector-Style WebUI & Appearance Customization
-- **Header & Animated Surfaces:** Features a Vector-inspired status header with HTML5 Canvas backgrounds (**Snow**, **Maze**, **Circuit**, **Code rain**, and **Static**).
-- **Theming & Dynamic Accents:** Includes a bottom sheet with **Auto / Light / Dark** modes, **OLED Pure Black (AMOLED)** toggle, tonal palette preview strip, preset accent swatches (**Material**, **Teal**, **Blue**, **Purple**, **Burgundy**, **Orange**, **Yellow**, **Green**, **Sky**), and a custom **color wheel** picker persisted in `localStorage`.
-- **Multi-Language Support:** Built-in localization switcher cycling between **English (`EN`)**, **Ukrainian (`UK`)**, and **Russian (`RU`)** across cards, sheets, and toast notifications.
-- **Quick Actions:** One-tap **Soft Restart UI (SystemUI)** (`pkill -f com.android.systemui`) and **Reboot Device** controls wired to the KernelSU `ksu.exec` bridge.
+**AlwaysHigh-endocked** targets modern Android builds and OEM skins up to the latest **HyperOS 4 (Android 17)** and **Android 18** (exact support depends on your ROM, kernel, and HAL hooks).
 
-## Module Structure
+> [!TIP]
+> Depending on your KernelSU / KernelSU Next setup and mount backend, the module may require a proper mount layer:
+> [![HybridMount](https://img.shields.io/badge/Mount-HybridMount-1a73e8?style=for-the-badge)](https://github.com/wr3yx1is/AlwaysHigh-endocked)
+> [![OverlayFS](https://img.shields.io/badge/Mount-OverlayFS-1a73e8?style=for-the-badge)](https://github.com/wr3yx1is/AlwaysHigh-endocked)
 
-```text
-AlwaysHigh-endocked/
-├── module.prop          # Module metadata (ID, version, author, description)
-├── customize.sh         # Installer banner, ROM/device/kernel/root readout & config setup
-├── service.sh           # Boot & runtime applier reading config.sh
-├── action.sh            # Action button script for root managers
-└── webroot/
-    └── index.html       # Self-contained Vector-style WebUI & M3E controls
+## Installation
+
+1. [Download the latest release from Releases](https://github.com/wr3yx1is/AlwaysHigh-endocked/releases).
+2. Flash the module through your root manager (KernelSU / KernelSU Next).
+3. Reboot your device.
+4. Open module settings via the **WebUI** to adjust `DeviceLevelList`, toggles, themes, and check **Logs**.
+
+## Downloads
+
+| Channel | Source |
+| :--- | :--- |
+| Stable Releases | [GitHub Releases](https://github.com/wr3yx1is/AlwaysHigh-endocked/releases) |
