@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark" data-accent="material" data-amoled="false">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>AlwaysHigh-endocked</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wdth,wght,ROND@75..125,400..800,0..100&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f7f7;
+    --surface: #ffffff;
+    --surface-high: #e8efef;
+    --outline: #798787;
+    --text: #141d1d;
+    --muted: #566363;
+    --primary: #006874;
+    --on-primary: #ffffff;
+    --primary-container: #9eefff;
+    --on-primary-container: #001f24;
+    --header-bg: #bfe9f2;
+    --header-text: #052026;
+    --particle: rgba(0, 104, 116, 0.34);
+    --danger: #ba1a1a;
+    --danger-container: #ffdad6;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0f1415;
+    --surface: #171d1e;
+    --surface-high: #22292a;
+    --outline: #485456;
+    --text: #dee3e3;
+    --muted: #9aa5a5;
+    --header-bg: #004752;
+    --header-text: #cceef5;
+    --particle: rgba(128, 213, 214, 0.28);
+    --danger: #ffb4ab;
+    --danger-container: #5c1916;
+  }
+
+  [data-theme="dark"][data-amoled="true"] {
+    --bg: #000000;
+    --surface: #0a0c0c;
+    --surface-high: #161a1a;
+  }
+
+  [data-accent="teal"] { --primary: #006874; --on-primary: #ffffff; --primary-container: #9eefff; --on-primary-container: #001f24; --header-bg: #bfe9f2; --header-text: #052026; --particle: rgba(0,104,116,.34); }
+  [data-accent="blue"] { --primary: #0b57d0; --on-primary: #ffffff; --primary-container: #d3e3fd; --on-primary-container: #041e49; --header-bg: #c6dafc; --header-text: #061d42; --particle: rgba(11,87,208,.32); }
+  [data-accent="purple"] { --primary: #6750a4; --on-primary: #ffffff; --primary-container: #eaddff; --on-primary-container: #21005d; --header-bg: #dfd0f8; --header-text: #220b47; --particle: rgba(103,80,164,.32); }
+  [data-accent="burgundy"] { --primary: #8e1c4a; --on-primary: #ffffff; --primary-container: #ffd9e4; --on-primary-container: #3d001b; --header-bg: #f5c6d5; --header-text: #3a041a; --particle: rgba(142,28,74,.32); }
+  [data-accent="orange"] { --primary: #9c4300; --on-primary: #ffffff; --primary-container: #ffdbca; --on-primary-container: #341100; --header-bg: #f8cbb4; --header-text: #331302; --particle: rgba(156,67,0,.32); }
+  [data-accent="yellow"] { --primary: #725c00; --on-primary: #ffffff; --primary-container: #ffe16d; --on-primary-container: #231b00; --header-bg: #f3dc87; --header-text: #241b00; --particle: rgba(114,92,0,.32); }
+  [data-accent="green"] { --primary: #146c2e; --on-primary: #ffffff; --primary-container: #a3f6b3; --on-primary-container: #002109; --header-bg: #bfe9c7; --header-text: #05230b; --particle: rgba(20,108,46,.32); }
+  [data-accent="sky"] { --primary: #006494; --on-primary: #ffffff; --primary-container: #cbe6ff; --on-primary-container: #001e30; --header-bg: #bdddf9; --header-text: #041e33; --particle: rgba(0,100,148,.32); }
+
+  [data-theme="dark"][data-accent="teal"] { --primary: #4fd8eb; --on-primary: #00363d; --primary-container: #004f58; --on-primary-container: #97f0ff; --header-bg: #004752; --header-text: #cceef5; --particle: rgba(79,216,235,.28); }
+  [data-theme="dark"][data-accent="blue"] { --primary: #a8c7fa; --on-primary: #062e6f; --primary-container: #0842a0; --on-primary-container: #d3e3fd; --header-bg: #16366b; --header-text: #d7e5ff; --particle: rgba(168,199,250,.28); }
+  [data-theme="dark"][data-accent="purple"] { --primary: #d0bcff; --on-primary: #381e72; --primary-container: #4f378b; --on-primary-container: #eaddff; --header-bg: #36255e; --header-text: #eadfff; --particle: rgba(208,188,255,.28); }
+  [data-theme="dark"][data-accent="burgundy"] { --primary: #ffb1c8; --on-primary: #570029; --primary-container: #74123e; --on-primary-container: #ffd9e4; --header-bg: #541530; --header-text: #ffdce7; --particle: rgba(255,177,200,.28); }
+  [data-theme="dark"][data-accent="orange"] { --primary: #ffb68f; --on-primary: #542100; --primary-container: #773200; --on-primary-container: #ffdbca; --header-bg: #542608; --header-text: #ffe0cf; --particle: rgba(255,182,143,.28); }
+  [data-theme="dark"][data-accent="yellow"] { --primary: #e6c44d; --on-primary: #3b2f00; --primary-container: #564500; --on-primary-container: #ffe16d; --header-bg: #403509; --header-text: #fff0b3; --particle: rgba(230,196,77,.28); }
+  [data-theme="dark"][data-accent="green"] { --primary: #87d999; --on-primary: #003914; --primary-container: #005321; --on-primary-container: #a3f6b3; --header-bg: #123d21; --header-text: #c9f5d3; --particle: rgba(135,217,153,.28); }
+  [data-theme="dark"][data-accent="sky"] { --primary: #89ceff; --on-primary: #00344f; --primary-container: #004b70; --on-primary-container: #cbe6ff; --header-bg: #0f3852; --header-text: #d4ecff; --particle: rgba(137,206,255,.28); }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    font-family: "Google Sans Flex", system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-variation-settings: "wdth" 92, "ROND" 80;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    min-height: 100vh;
+    padding-bottom: 96px;
+    transition: background-color 0.25s, color 0.25s;
+  }
+
+  .vector-header {
+    position: relative;
+    background: var(--header-bg);
+    color: var(--header-text);
+    border-radius: 0 0 28px 28px;
+    min-height: 186px;
+    padding: 36px 20px 28px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  #headerCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .header-left { position: relative; z-index: 1; display: flex; align-items: center; gap: 16px; }
+
+  .status-squircle {
+    width: 56px; height: 56px; border-radius: 18px;
+    background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+
+  .status-title { font-size: 22px; font-weight: 700; letter-spacing: -0.3px; line-height: 1.15; }
+  .status-title span { font-weight: 500; opacity: 0.85; }
+  .status-sub { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; opacity: 0.8; margin-top: 6px; }
+
+  .header-actions { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 10px; }
+
+  .icon-btn {
+    width: 42px; height: 42px; border-radius: 50%; border: none;
+    background: rgba(0, 0, 0, 0.12); color: var(--header-text);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 12px; font-weight: 800; letter-spacing: 0.3px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .icon-btn:active { background: rgba(0, 0, 0, 0.24); transform: scale(0.92); }
+
+  .container { max-width: 540px; margin: 0 auto; padding: 0 16px; }
+  .tab-view { display: none; }
+  .tab-view.active { display: block; animation: fadeTab 0.2s ease; }
+
+  @keyframes fadeTab {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-label {
+    font-size: 12.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.8px; color: var(--primary); margin: 22px 8px 10px;
+  }
+
+  .card {
+    background: var(--surface); border-radius: 24px;
+    padding: 16px 18px; margin-bottom: 10px; transition: background 0.25s;
+  }
+
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .col { display: flex; flex-direction: column; gap: 12px; }
+  .info { flex: 1; }
+  .title { font-size: 15.5px; font-weight: 700; margin-bottom: 3px; }
+  .desc { font-size: 12.5px; color: var(--muted); }
+
+  /* Головна: сітка дій Vector */
+  .join-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .action-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    text-align: left;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid rgba(121, 135, 135, 0.16);
+    border-radius: 22px;
+    padding: 16px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.14s, background 0.2s;
+  }
+
+  .action-card:active { transform: scale(0.98); background: var(--surface-high); }
+
+  .action-icon {
+    width: 44px; height: 44px; border-radius: 14px;
+    background: var(--primary-container); color: var(--on-primary-container);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+
+  .action-meta { flex: 1; min-width: 0; }
+  .action-title { font-size: 15px; font-weight: 700; }
+  .action-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .m3-switch { position: relative; display: inline-block; width: 54px; height: 32px; flex-shrink: 0; }
+  .m3-switch input { opacity: 0; width: 0; height: 0; }
+  .m3-track { position: absolute; cursor: pointer; inset: 0; background: var(--surface-high); border: 2px solid var(--outline); border-radius: 999px; transition: 0.25s cubic-bezier(0.2, 0, 0, 1); }
+  .m3-track:before { position: absolute; content: ""; height: 16px; width: 16px; left: 6px; top: 50%; transform: translateY(-50%); background: var(--outline); border-radius: 50%; transition: 0.25s cubic-bezier(0.2, 0, 0, 1); }
+  input:checked + .m3-track { background: var(--primary); border-color: var(--primary); }
+  input:checked + .m3-track:before { height: 24px; width: 24px; left: 24px; background: var(--on-primary); }
+
+  .level-badge {
+    display: inline-block; margin-top: 8px; padding: 4px 10px; border-radius: 999px;
+    background: var(--primary-container); color: var(--on-primary-container);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 700;
+  }
+
+  .m3e-slider-group { display: flex; flex-direction: column; gap: 14px; margin-top: 4px; }
+  .m3e-slider-header { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 600; margin-bottom: 6px; }
+  .m3e-slider-val { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--primary); font-weight: 700; }
+
+  .m3e-slider-wrap { position: relative; height: 44px; display: flex; align-items: center; --pct: 100%; }
+  .m3e-track-active { position: absolute; left: 0; height: 16px; width: max(0px, calc(var(--pct) - 8px)); background: var(--primary); border-radius: 999px 4px 4px 999px; pointer-events: none; transition: width 0.14s cubic-bezier(0.2, 0, 0, 1); }
+  .m3e-track-inactive { position: absolute; right: 0; height: 16px; width: max(0px, calc(100% - var(--pct) - 8px)); background: var(--primary-container); border-radius: 4px 999px 999px 4px; pointer-events: none; transition: width 0.14s cubic-bezier(0.2, 0, 0, 1); }
+  .m3e-dots { position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: center; padding: 0 7px; pointer-events: none; z-index: 2; }
+  .m3e-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--primary); opacity: 0.7; transition: opacity 0.15s, background 0.15s; }
+  .m3e-dot.passed { background: var(--on-primary); opacity: 0.5; }
+  .m3e-handle { position: absolute; left: var(--pct); width: 4px; height: 36px; border-radius: 999px; background: var(--primary); transform: translateX(-50%); pointer-events: none; z-index: 3; transition: left 0.14s cubic-bezier(0.2, 0, 0, 1), width 0.12s, height 0.12s; }
+  .m3e-slider-wrap.dragging .m3e-handle { width: 6px; height: 42px; }
+  .m3e-input { position: relative; width: 100%; height: 44px; opacity: 0; cursor: pointer; z-index: 4; -webkit-appearance: none; appearance: none; }
+
+  .actions { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
+  button.act-btn { width: 100%; border: none; border-radius: 999px; padding: 16px; font-size: 15px; font-weight: 700; cursor: pointer; transition: transform 0.12s; }
+  button.act-btn:active { transform: scale(0.98); }
+  .btn-soft { background: var(--primary); color: var(--on-primary); }
+  .btn-reboot { background: var(--danger-container); color: var(--danger); }
+
+  /* Журнали (.sh) */
+  .log-toolbar { display: flex; gap: 8px; margin-bottom: 10px; }
+  .chip-btn { padding: 8px 15px; border-radius: 12px; border: 1px solid var(--outline); background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer; }
+  .chip-btn.active { background: var(--primary-container); color: var(--on-primary-container); border-color: transparent; }
+
+  .log-box {
+    background: var(--surface); border-radius: 22px; padding: 14px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px;
+    line-height: 1.55; max-height: 55vh; overflow-y: auto; white-space: pre-wrap; word-break: break-word;
+    border: 1px solid rgba(121, 135, 135, 0.18);
+  }
+  .log-line { padding: 4px 0; border-bottom: 1px dashed rgba(121, 135, 135, 0.16); }
+  .log-line:last-child { border-bottom: none; }
+  .log-time { color: var(--primary); font-weight: 700; }
+
+  /* Нижня панель Vector */
+  .bottom-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
+    background: var(--surface); border-top: 1px solid rgba(121, 135, 135, 0.18);
+    padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+    display: flex; justify-content: center;
+  }
+  .bottom-nav-inner { width: 100%; max-width: 540px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .nav-item {
+    border: none; background: transparent; color: var(--muted);
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    cursor: pointer; font-size: 12px; font-weight: 600; padding: 4px 0;
+  }
+  .nav-pill {
+    width: 64px; height: 32px; border-radius: 999px;
+    display: flex; align-items: center; justify-content: center; transition: background 0.2s, color 0.2s;
+  }
+  .nav-item.active { color: var(--text); font-weight: 700; }
+  .nav-item.active .nav-pill { background: var(--primary-container); color: var(--on-primary-container); }
+
+  /* Шторка налаштувань та Changelog */
+  .sheet-backdrop {
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.58);
+    opacity: 0; pointer-events: none; transition: opacity 0.28s ease;
+    z-index: 999; display: flex; align-items: flex-end;
+  }
+  .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+
+  .bottom-sheet {
+    width: 100%; max-width: 540px; margin: 0 auto;
+    background: var(--surface); border-radius: 28px 28px 0 0;
+    padding: 12px 20px 32px; transform: translateY(100%);
+    transition: transform 0.32s cubic-bezier(0.2, 0.9, 0.3, 1);
+    max-height: 88vh; overflow-y: auto;
+  }
+  .sheet-backdrop.open .bottom-sheet { transform: translateY(0); }
+
+  .drag-handle { width: 36px; height: 4px; border-radius: 2px; background: var(--outline); margin: 0 auto 18px; opacity: 0.65; }
+  .setting-section { padding: 14px 0; border-bottom: 1px solid rgba(133, 148, 148, 0.18); }
+  .setting-section:last-child { border-bottom: none; }
+  .section-title-row { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+  .section-title-row svg { width: 18px; height: 18px; fill: var(--primary); }
+
+  .segmented-group { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--outline); border-radius: 999px; overflow: hidden; }
+  .seg-btn { background: transparent; border: none; border-right: 1px solid var(--outline); padding: 10px 6px; color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer; }
+  .seg-btn:last-child { border-right: none; }
+  .seg-btn.active { background: var(--primary-container); color: var(--on-primary-container); }
+
+  .color-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; justify-items: center; margin-bottom: 14px; }
+  .color-dot { width: 42px; height: 42px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; color: #0b1416; transition: transform 0.15s, border-color 0.15s; }
+  .color-dot.active { border-color: var(--text); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary); transform: scale(1.06); }
+  .color-wheel-dot { background: conic-gradient(#ff3b30, #ff9500, #ffcc00, #34c759, #00c7be, #007aff, #af52de, #ff2d55, #ff3b30); position: relative; }
+  .color-wheel-dot::after { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 2px solid rgba(0, 0, 0, 0.35); }
+  .tonal-strip { display: grid; grid-template-columns: repeat(10, 1fr); height: 22px; border-radius: 6px; overflow: hidden; margin-bottom: 16px; }
+
+  .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; cursor: pointer; }
+  .switch-text strong { display: block; font-size: 15px; font-weight: 600; }
+  .switch-text small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .m3-toggle { position: relative; width: 52px; height: 32px; border-radius: 999px; background: var(--surface-high); border: 2px solid var(--outline); flex-shrink: 0; transition: 0.25s; }
+  .m3-toggle::after { content: ""; position: absolute; width: 16px; height: 16px; border-radius: 50%; background: var(--outline); top: 6px; left: 6px; transition: 0.25s cubic-bezier(0.2, 0.9, 0.3, 1); }
+  .m3-toggle.on { background: var(--primary); border-color: var(--primary); }
+  .m3-toggle.on::after { width: 24px; height: 24px; background: var(--on-primary); top: 2px; left: 22px; }
+
+  .chips-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+  .release-card { background: var(--surface-high); border-radius: 18px; padding: 14px; margin-bottom: 10px; }
+  .release-tag { font-weight: 700; color: var(--primary); font-size: 14px; }
+  .release-date { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .release-body { font-size: 13px; white-space: pre-wrap; }
+
+  .toast { position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%) translateY(90px); background: var(--surface-high); color: var(--text); padding: 12px 20px; border-radius: 999px; font-size: 13px; font-weight: 600; border: 1px solid var(--outline); box-shadow: 0 10px 28px rgba(0,0,0,.45); transition: transform 0.25s; z-index: 1200; white-space: nowrap; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  #customColorPicker { position: fixed; opacity: 0; pointer-events: none; width: 1px; height: 1px; }
+</style>
+</head>
+<body>
+  <header class="vector-header">
+    <canvas id="headerCanvas"></canvas>
+
+    <div class="header-left">
+      <div class="status-squircle">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <div>
+        <div class="status-title"><span>AlwaysHigh-endocked</span> <span id="statusLabel">Активний</span></div>
+        <div class="status-sub">KernelSU Next · by @wr3yx1is</div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button class="icon-btn" onclick="openVectorSettings()" title="Theme & Appearance">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="langCycleBtn" onclick="cycleLanguage()" title="Language">UK</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- ВКЛАДКА 1: ГОЛОВНА -->
+    <section class="tab-view active" id="tab-home">
+      <div class="section-label" data-i18n="join_title">Долучитися</div>
+      <div class="join-grid">
+        <a class="action-card" href="https://github.com/wr3yx1is/AlwaysHigh-endocked" target="_blank" rel="noopener">
+          <div class="action-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/>
+            </svg>
+          </div>
+          <div class="action-meta">
+            <div class="action-title" data-i18n="home_repo">Головна сторінка</div>
+            <div class="action-sub">github.com/wr3yx1is/AlwaysHigh-endocked</div>
+          </div>
+        </a>
+
+        <a class="action-card" href="https://t.me/wr3yx1is" target="_blank" rel="noopener">
+          <div class="action-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm-7 13h-2v-2h2v2zm0-4h-2V6h2v5z"/>
+            </svg>
+          </div>
+          <div class="action-meta">
+            <div class="action-title" data-i18n="report_issue">Повідомити про проблему · dm author</div>
+            <div class="action-sub">t.me/wr3yx1is</div>
+          </div>
+        </a>
+
+        <button class="action-card" onclick="openChangelogSheet()">
+          <div class="action-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/>
+            </svg>
+          </div>
+          <div class="action-meta">
+            <div class="action-title" data-i18n="view_changes">Переглянути зміни</div>
+            <div class="action-sub" data-i18n="changelog_sub">GitHub Releases · Changelog</div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 2: МОДУЛІ -->
+    <section class="tab-view" id="tab-modules">
+      <div class="section-label" data-i18n="sec_perf">Продуктивність та Графіка</div>
+      <div class="card col">
+        <div class="info">
+          <div class="title" data-i18n="lvl_title">Рівень пристрою (DeviceLevelList)</div>
+          <div class="desc" data-i18n="lvl_desc">Керує рівнем анімацій, текстур та інтерфейсу системи (v — загальний, c — CPU, g — GPU).</div>
+          <div class="level-badge" id="deviceLevelBadge">v:1,c:3,g:3 (Flagship)</div>
+        </div>
+
+        <div class="m3e-slider-group">
+          <div>
+            <div class="m3e-slider-header">
+              <span>CPU Level (c)</span>
+              <span class="m3e-slider-val" id="cpuValLabel">3 · Flagship</span>
+            </div>
+            <div class="m3e-slider-wrap" id="cpuSliderWrap">
+              <div class="m3e-track-active"></div>
+              <div class="m3e-track-inactive"></div>
+              <div class="m3e-dots">
+                <span class="m3e-dot" data-step="1"></span>
+                <span class="m3e-dot" data-step="2"></span>
+                <span class="m3e-dot" data-step="3"></span>
+              </div>
+              <div class="m3e-handle"></div>
+              <input type="range" min="1" max="3" step="1" value="3" id="cpuSlider" class="m3e-input" />
+            </div>
+          </div>
+
+          <div>
+            <div class="m3e-slider-header">
+              <span>GPU Level (g)</span>
+              <span class="m3e-slider-val" id="gpuValLabel">3 · Flagship</span>
+            </div>
+            <div class="m3e-slider-wrap" id="gpuSliderWrap">
+              <div class="m3e-track-active"></div>
+              <div class="m3e-track-inactive"></div>
+              <div class="m3e-dots">
+                <span class="m3e-dot" data-step="1"></span>
+                <span class="m3e-dot" data-step="2"></span>
+                <span class="m3e-dot" data-step="3"></span>
+              </div>
+              <div class="m3e-handle"></div>
+              <input type="range" min="1" max="3" step="1" value="3" id="gpuSlider" class="m3e-input" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card row">
+        <div class="info">
+          <div class="title" data-i18n="he_title">Режим High-End</div>
+          <div class="desc" data-i18n="he_desc">Знімає бюджетні обмеження, активує флагманські візуальні ефекти та профілі CPU/GPU.</div>
+        </div>
+        <label class="m3-switch"><input type="checkbox" id="highEndToggle" /><span class="m3-track"></span></label>
+      </div>
+      <div class="card row">
+        <div class="info">
+          <div class="title" data-i18n="blur_title">Розмиття вікон (Window Blur)</div>
+          <div class="desc" data-i18n="blur_desc">Активує розмиття в системі та пункт «Дозволити розмиття вікон» у параметрах розробника.</div>
+        </div>
+        <label class="m3-switch"><input type="checkbox" id="blurToggle" /><span class="m3-track"></span></label>
+      </div>
+      <div class="card row">
+        <div class="info">
+          <div class="title" data-i18n="fps_title">Зняття обмеження скролінгу (120 Гц)</div>
+          <div class="desc" data-i18n="fps_desc">Прибирає системне скидання герцовки в додатках та робить прокрутку максимально плавною.</div>
+        </div>
+        <label class="m3-switch"><input type="checkbox" id="fpsToggle" /><span class="m3-track"></span></label>
+      </div>
+
+      <div class="section-label" data-i18n="sec_feat">Флагманські фічі</div>
+      <div class="card row">
+        <div class="info">
+          <div class="title" data-i18n="aod_title">Always-On Display (AOD)</div>
+          <div class="desc" data-i18n="aod_desc">Примусово розблоковує підтримку AOD на рівні системи, навіть якщо її приховано.</div>
+        </div>
+        <label class="m3-switch"><input type="checkbox" id="aodToggle" /><span class="m3-track"></span></label>
+      </div>
+      <div class="card row">
+        <div class="info">
+          <div class="title" data-i18n="wall_title">Супершпалери та Глибина</div>
+          <div class="desc" data-i18n="wall_desc">Розблоковує живі 3D-супершпалери та ефект глибини на екрані блокування.</div>
+        </div>
+        <label class="m3-switch"><input type="checkbox" id="wallToggle" /><span class="m3-track"></span></label>
+      </div>
+      <div class="card row">
+        <div class="info">
+          <div class="title" data-i18n="cam_title">Камера Pro-режим</div>
+          <div class="desc" data-i18n="cam_desc">Відкриває приховані професійні налаштування в камері (ручний фокус, витримка, ISO).</div>
+        </div>
+        <label class="m3-switch"><input type="checkbox" id="camToggle" /><span class="m3-track"></span></label>
+      </div>
+
+      <div class="section-label" data-i18n="sec_hw">Живлення та Вібрація</div>
+      <div class="card row">
+        <div class="info">
+          <div class="title" data-i18n="chg_title">Повна потужність зарядки (33W+ Unlock)</div>
+          <div class="desc" data-i18n="chg_desc">Знімає програмні ліміти струму, щоб телефон забирав усі доступні вати від адаптера.</div>
+        </div>
+        <label class="m3-switch"><input type="checkbox" id="chgToggle" /><span class="m3-track"></span></label>
+      </div>
+      <div class="card row">
+        <div class="info">
+          <div class="title" data-i18n="hap_title">М'яка тактильна вібрація (Taptic-style)</div>
+          <div class="desc" data-i18n="hap_desc">Активує розширений тактильний відгук системи для коротких і приємних кліків.</div>
+        </div>
+        <label class="m3-switch"><input type="checkbox" id="hapToggle" /><span class="m3-track"></span></label>
+      </div>
+
+      <div class="actions">
+        <button id="softRebootBtn" class="act-btn btn-soft" data-i18n="soft_btn">Швидкий перезапуск інтерфейсу (SystemUI)</button>
+        <button id="rebootBtn" class="act-btn btn-reboot" data-i18n="reboot_btn">Перезапустити пристрій</button>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 3: ЖУРНАЛИ -->
+    <section class="tab-view" id="tab-logs">
+      <div class="section-label" data-i18n="nav_logs">Журнали</div>
+      <div class="log-toolbar">
+        <button class="chip-btn" onclick="copyLogs()" data-i18n="copy_log">Копіювати</button>
+        <button class="chip-btn" onclick="clearLogs()" data-i18n="clear_log">Очистити</button>
+      </div>
+      <div class="log-box" id="shLogBox"></div>
+    </section>
+  </div>
+
+  <!-- НИЖНЯ ПАНЕЛЬ VECTOR -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-item active" data-tab="home" onclick="switchTab('home')">
+        <div class="nav-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>
+        </div>
+        <span data-i18n="nav_home">Головна</span>
+      </button>
+      <button class="nav-item" data-tab="modules" onclick="switchTab('modules')">
+        <div class="nav-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5C13 2.12 11.88 1 10.5 1S8 2.12 8 3.5V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7 1.49 0 2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5c1.38 0 2.5-1.12 2.5-2.5S21.88 11 20.5 11z"/></svg>
+        </div>
+        <span data-i18n="nav_modules">Модулі</span>
+      </button>
+      <button class="nav-item" data-tab="logs" onclick="switchTab('logs')">
+        <div class="nav-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+        </div>
+        <span data-i18n="nav_logs">Журнали</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ШТОРКА НАЛАШТУВАНЬ -->
+  <div class="sheet-backdrop" id="vectorSheet" onclick="if (event.target === this) closeVectorSettings()">
+    <div class="bottom-sheet">
+      <div class="drag-handle"></div>
+      <div class="setting-section">
+        <div class="section-title-row">
+          <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+          <span data-i18n="sheet_theme">Тема</span>
+        </div>
+        <div class="segmented-group" id="themeGroup">
+          <button class="seg-btn" data-val="auto" onclick="setTheme('auto')" data-i18n="theme_auto">Авто</button>
+          <button class="seg-btn" data-val="light" onclick="setTheme('light')" data-i18n="theme_light">Світла</button>
+          <button class="seg-btn" data-val="dark" onclick="setTheme('dark')" data-i18n="theme_dark">Темна</button>
+        </div>
+      </div>
+
+      <div class="setting-section">
+        <div class="section-title-row">
+          <svg viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8z"/></svg>
+          <span data-i18n="sheet_color">Колір</span>
+        </div>
+        <div class="color-grid" id="accentGrid">
+          <button class="color-dot" data-accent="material" style="background:var(--primary-container)" onclick="setAccent('material')">✦</button>
+          <button class="color-dot" data-accent="teal" style="background:#00838f" onclick="setAccent('teal')"></button>
+          <button class="color-dot" data-accent="blue" style="background:#1a73e8" onclick="setAccent('blue')"></button>
+          <button class="color-dot" data-accent="purple" style="background:#7c4dff" onclick="setAccent('purple')"></button>
+          <button class="color-dot" data-accent="burgundy" style="background:#9e1f53" onclick="setAccent('burgundy')"></button>
+          <button class="color-dot" data-accent="orange" style="background:#ef6c00" onclick="setAccent('orange')"></button>
+          <button class="color-dot" data-accent="yellow" style="background:#f9a825" onclick="setAccent('yellow')"></button>
+          <button class="color-dot" data-accent="green" style="background:#2e7d32" onclick="setAccent('green')"></button>
+          <button class="color-dot" data-accent="sky" style="background:#0288d1" onclick="setAccent('sky')"></button>
+          <button class="color-dot color-wheel-dot" data-accent="custom" onclick="document.getElementById('customColorPicker').click()"></button>
+        </div>
+        <input type="color" id="customColorPicker" value="#4fd8eb" oninput="setCustomColor(this.value)" />
+        <div class="tonal-strip" id="tonalStrip"></div>
+        <div class="switch-row" onclick="toggleAmoled()">
+          <div class="switch-text">
+            <strong data-i18n="amoled_title">Чистий чорний у темній темі</strong>
+            <small data-i18n="amoled_desc">Заощаджує заряд на екранах OLED.</small>
+          </div>
+          <div class="m3-toggle" id="amoledSwitch"></div>
+        </div>
+      </div>
+
+      <div class="setting-section">
+        <div class="section-title-row">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z"/></svg>
+          <span data-i18n="sheet_surface">Поверхня заголовка</span>
+        </div>
+        <div class="chips-wrap" id="surfaceChips">
+          <button class="chip-btn" data-surface="snow" onclick="setSurface('snow')" data-i18n="surf_snow">Сніг</button>
+          <button class="chip-btn" data-surface="maze" onclick="setSurface('maze')" data-i18n="surf_maze">Лабіринт</button>
+          <button class="chip-btn" data-surface="circuit" onclick="setSurface('circuit')" data-i18n="surf_circuit">Схема</button>
+          <button class="chip-btn" data-surface="matrix" onclick="setSurface('matrix')" data-i18n="surf_matrix">Дощ із коду</button>
+          <button class="chip-btn" data-surface="static" onclick="setSurface('static')" data-i18n="surf_static">Нерухома</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ШТОРКА CHANGELOG (GITHUB RELEASES) -->
+  <div class="sheet-backdrop" id="changelogSheet" onclick="if (event.target === this) closeChangelogSheet()">
+    <div class="bottom-sheet">
+      <div class="drag-handle"></div>
+      <div class="section-title-row" style="justify-content:space-between;">
+        <span data-i18n="view_changes">Переглянути зміни</span>
+        <button class="chip-btn" onclick="fetchReleases(true)" data-i18n="refresh_btn">Оновити</button>
+      </div>
+      <div id="releasesList"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+<script>
+  const MOD_DIR = "/data/adb/modules/always_highendocked";
+  const CONFIG_PATH = MOD_DIR + "/config.sh";
+  const REPO_RELEASES_URL = "https://api.github.com/repos/wr3yx1is/AlwaysHigh-endocked/releases";
+  const LANG_ORDER = ["uk", "ru", "en"];
+
+  const i18n = {
+    uk: {
+      status_active: "Активний",
+      nav_home: "Головна", nav_modules: "Модулі", nav_logs: "Журнали",
+      join_title: "Долучитися",
+      home_repo: "Головна сторінка",
+      report_issue: "Повідомити про проблему · dm author",
+      view_changes: "Переглянути зміни",
+      changelog_sub: "Опис релізів з GitHub",
+      refresh_btn: "Оновити",
+      copy_log: "Копіювати", clear_log: "Очистити",
+      sec_perf: "Продуктивність та Графіка", sec_feat: "Флагманські фічі", sec_hw: "Живлення та Вібрація",
+      lvl_title: "Рівень пристрою (DeviceLevelList)", lvl_desc: "Керує рівнем анімацій, текстур та інтерфейсу системи (v — загальний, c — CPU, g — GPU).",
+      he_title: "Режим High-End", he_desc: "Знімає бюджетні обмеження, активує флагманські візуальні ефекти та профілі CPU/GPU.",
+      blur_title: "Розмиття вікон (Window Blur)", blur_desc: "Активує розмиття в системі та пункт «Дозволити розмиття вікон» у параметрах розробника.",
+      fps_title: "Зняття обмеження скролінгу (120 Гц)", fps_desc: "Прибирає системне скидання герцовки в додатках та робить прокрутку максимально плавною.",
+      aod_title: "Always-On Display (AOD)", aod_desc: "Примусово розблоковує підтримку AOD на рівні системи, навіть якщо її приховано.",
+      wall_title: "Супершпалери та Глибина", wall_desc: "Розблоковує живі 3D-супершпалери та ефект глибини на екрані блокування.",
+      cam_title: "Камера Pro-режим", cam_desc: "Відкриває приховані професійні налаштування в камері (ручний фокус, витримка, ISO).",
+      chg_title: "Повна потужність зарядки (33W+ Unlock)", chg_desc: "Знімає програмні ліміти струму, щоб телефон забирав усі доступні вати від адаптера.",
+      hap_title: "М'яка тактильна вібрація (Taptic-style)", hap_desc: "Активує розширений тактильний відгук системи для коротких і приємних кліків.",
+      soft_btn: "Швидкий перезапуск інтерфейсу (SystemUI)", reboot_btn: "Перезапустити пристрій",
+      sheet_theme: "Тема", theme_auto: "Авто", theme_light: "Світла", theme_dark: "Темна",
+      sheet_color: "Колір", amoled_title: "Чистий чорний у темній темі", amoled_desc: "Заощаджує заряд на екранах OLED.",
+      sheet_surface: "Поверхня заголовка", surf_snow: "Сніг", surf_maze: "Лабіринт", surf_circuit: "Схема", surf_matrix: "Дощ із коду", surf_static: "Нерухома",
+      saved: "Налаштування збережено та застосовано", restarting_ui: "Перезапуск SystemUI...",
+      confirm_reboot: "Точно перезапустити телефон зараз?", rebooting: "Перезавантаження пристрою...", no_ksu: "Помилка: API KernelSU не знайдено",
+      copied: "Журнал скопійовано", no_releases: "Релізів на GitHub ще немає або мережа недоступна."
+    },
+    ru: {
+      status_active: "Активен",
+      nav_home: "Главная", nav_modules: "Модули", nav_logs: "Журналы",
+      join_title: "Присоединиться",
+      home_repo: "Главная страница",
+      report_issue: "Сообщить о проблеме · dm author",
+      view_changes: "Посмотреть изменения",
+      changelog_sub: "Описание релизов с GitHub",
+      refresh_btn: "Обновить",
+      copy_log: "Копировать", clear_log: "Очистить",
+      sec_perf: "Производительность и Графика", sec_feat: "Флагманские функции", sec_hw: "Питание и Вибрация",
+      lvl_title: "Уровень устройства (DeviceLevelList)", lvl_desc: "Управляет уровнем анимаций, текстур и интерфейса системы (v — общий, c — CPU, g — GPU).",
+      he_title: "Режим High-End", he_desc: "Снимает бюджетные ограничения, активирует флагманские визуальные эффекты и профили CPU/GPU.",
+      blur_title: "Размытие окон (Window Blur)", blur_desc: "Активирует размытие в системе и пункт «Разрешить размытие окон» в настройках разработчика.",
+      fps_title: "Снятие ограничения скроллинга (120 Гц)", fps_desc: "Убирает системный сброс герцовки в приложениях и делает прокрутку максимально плавной.",
+      aod_title: "Always-On Display (AOD)", aod_desc: "Принудительно разблокирует поддержку AOD на уровне системы, даже если она скрыта.",
+      wall_title: "Суперобои и Глубина", wall_desc: "Разблокирует живые 3D-суперобои и эффект глубины на экране блокировки.",
+      cam_title: "Камера Pro-режим", cam_desc: "Открывает скрытые профессиональные настройки камеры (ручной фокус, выдержка, ISO).",
+      chg_title: "Полная мощность зарядки (33W+ Unlock)", chg_desc: "Снимает программные лимиты тока, чтобы телефон брал все доступные ватты от адаптера.",
+      hap_title: "Мягкая тактильная вибрация (Taptic-style)", hap_desc: "Активирует расширенный тактильный отклик системы для коротких и приятных кликов.",
+      soft_btn: "Быстрый перезапуск интерфейса (SystemUI)", reboot_btn: "Перезагрузить устройство",
+      sheet_theme: "Тема", theme_auto: "Авто", theme_light: "Светлая", theme_dark: "Тёмная",
+      sheet_color: "Цвет", amoled_title: "Чистый чёрный в тёмной теме", amoled_desc: "Экономит заряд на экранах OLED.",
+      sheet_surface: "Поверхность заголовка", surf_snow: "Снег", surf_maze: "Лабиринт", surf_circuit: "Схема", surf_matrix: "Дождь из кода", surf_static: "Статичная",
+      saved: "Настройки сохранены и применены", restarting_ui: "Перезапуск SystemUI...",
+      confirm_reboot: "Точно перезагрузить телефон сейчас?", rebooting: "Перезагрузка устройства...", no_ksu: "Ошибка: API KernelSU не найден",
+      copied: "Журнал скопирован", no_releases: "Релизов на GitHub пока нет или сеть недоступна."
+    },
+    en: {
+      status_active: "Active",
+      nav_home: "Home", nav_modules: "Modules", nav_logs: "Logs",
+      join_title: "Take part",
+      home_repo: "Home page",
+      report_issue: "Report an issue · dm author",
+      view_changes: "View changes",
+      changelog_sub: "GitHub Releases changelog",
+      refresh_btn: "Refresh",
+      copy_log: "Copy", clear_log: "Clear",
+      sec_perf: "Performance & Graphics", sec_feat: "Flagship Features", sec_hw: "Power & Haptics",
+      lvl_title: "Device Level (DeviceLevelList)", lvl_desc: "Controls system animations, textures, and UI tier (v — overall, c — CPU, g — GPU).",
+      he_title: "High-End Mode", he_desc: "Removes budget restrictions, unlocks flagship visual shaders and CPU/GPU tiers.",
+      blur_title: "Window Blur", blur_desc: "Enables system blur and 'Allow window-level blurs' in Developer Options.",
+      fps_title: "Unlock Scrolling & Refresh Rate", fps_desc: "Removes per-app refresh rate caps for consistently smooth scrolling.",
+      aod_title: "Always-On Display (AOD)", aod_desc: "Force-unlocks system AOD support even on devices where it was stripped.",
+      wall_title: "Super Wallpapers & Depth", wall_desc: "Unlocks 3D Super Wallpapers and lockscreen depth layering.",
+      cam_title: "Camera Pro Mode", cam_desc: "Unlocks hidden manual camera controls (focus, shutter speed, ISO).",
+      chg_title: "Full Charging Wattage (33W+ Unlock)", chg_desc: "Removes software current limits so your device draws full adapter wattage.",
+      hap_title: "Soft Tactile Haptics (Taptic-style)", hap_desc: "Enables crisp, short system haptic feedback across UI interactions.",
+      soft_btn: "Soft Restart UI (SystemUI)", reboot_btn: "Reboot Device",
+      sheet_theme: "Theme", theme_auto: "Auto", theme_light: "Light", theme_dark: "Dark",
+      sheet_color: "Color", amoled_title: "Pure black in dark theme", amoled_desc: "Saves battery on OLED screens.",
+      sheet_surface: "Header surface", surf_snow: "Snow", surf_maze: "Maze", surf_circuit: "Circuit", surf_matrix: "Code rain", surf_static: "Static",
+      saved: "Settings saved and applied", restarting_ui: "Restarting SystemUI...",
+      confirm_reboot: "Are you sure you want to reboot your device now?", rebooting: "Rebooting device...", no_ksu: "Error: KernelSU API not available",
+      copied: "Log copied", no_releases: "No GitHub releases found or network unavailable."
+    }
+  };
+
+  const LEVEL_NAMES = { 1: 'Low', 2: 'Mid', 3: 'Flagship' };
+
+  let shLogs = JSON.parse(localStorage.getItem('ahe_sh_logs') || '[]');
+  function appendShLog(cmdText) {
+    const now = new Date().toTimeString().slice(0, 8);
+    shLogs.unshift({ t: now, cmd: cmdText });
+    shLogs = shLogs.slice(0, 120);
+    localStorage.setItem('ahe_sh_logs', JSON.stringify(shLogs));
+    renderLogs();
+  }
+
+  function renderLogs() {
+    const box = document.getElementById('shLogBox');
+    if (!box) return;
+    if (!shLogs.length) {
+      box.textContent = '# config.sh / service.sh log is empty';
+      return;
+    }
+    box.innerHTML = shLogs.map(item =>
+      `<div class="log-line"><span class="log-time">[${item.t}]</span> ${escapeHtml(item.cmd)}</div>`
+    ).join('');
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  }
+
+  function copyLogs() {
+    const text = shLogs.map(x => `[${x.t}] ${x.cmd}`).join('\n');
+    navigator.clipboard?.writeText(text).catch(() => {});
+    showToast(i18n[state.lang].copied);
+  }
+
+  function clearLogs() {
+    shLogs = [];
+    localStorage.removeItem('ahe_sh_logs');
+    renderLogs();
+  }
+
+  function switchTab(tabName) {
+    document.querySelectorAll('.tab-view').forEach(v => v.classList.toggle('active', v.id === 'tab-' + tabName));
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+  }
+
+  function openChangelogSheet() {
+    document.getElementById('changelogSheet').classList.add('open');
+    fetchReleases(false);
+  }
+  function closeChangelogSheet() { document.getElementById('changelogSheet').classList.remove('open'); }
+
+  async function fetchReleases(force = false) {
+    const list = document.getElementById('releasesList');
+    const cached = localStorage.getItem('ahe_releases_cache');
+    if (!force && cached) {
+      try { renderReleases(JSON.parse(cached)); } catch (_) {}
+    }
+    list.innerHTML = '<div class="desc">Loading...</div>';
+    try {
+      const r = await fetch(REPO_RELEASES_URL, { headers: { Accept: 'application/vnd.github+json' } });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const data = await r.json();
+      localStorage.setItem('ahe_releases_cache', JSON.stringify(data));
+      renderReleases(data);
+    } catch (_) {
+      if (cached) {
+        try { renderReleases(JSON.parse(cached)); return; } catch (_) {}
+      }
+      list.innerHTML = `<div class="desc">${escapeHtml(i18n[state.lang].no_releases)}</div>`;
+    }
+  }
+
+  function renderReleases(data) {
+    const list = document.getElementById('releasesList');
+    if (!Array.isArray(data) || !data.length) {
+      list.innerHTML = `<div class="desc">${escapeHtml(i18n[state.lang].no_releases)}</div>`;
+      return;
+    }
+    list.innerHTML = data.map(rel => `
+      <div class="release-card">
+        <div class="release-tag">${escapeHtml(rel.name || rel.tag_name || 'Release')}</div>
+        <div class="release-date">${escapeHtml((rel.published_at || '').slice(0, 10))}</div>
+        <div class="release-body">${escapeHtml(rel.body || 'No description.')}</div>
+      </div>
+    `).join('');
+  }
+
+  function updateLevelSlidersUI() {
+    const c = parseInt(document.getElementById('cpuSlider').value, 10);
+    const g = parseInt(document.getElementById('gpuSlider').value, 10);
+    [['cpu', c], ['gpu', g]].forEach(([key, val]) => {
+      const wrap = document.getElementById(key + 'SliderWrap');
+      const pct = ((val - 1) / 2) * 100;
+      wrap.style.setProperty('--pct', pct + '%');
+      wrap.querySelectorAll('.m3e-dot').forEach(dot => dot.classList.toggle('passed', parseInt(dot.dataset.step, 10) < val));
+      document.getElementById(key + 'ValLabel').textContent = `${val} · ${LEVEL_NAMES[val]}`;
+    });
+    const value = `v:1,c:${c},g:${g}`;
+    const suffix = value === 'v:1,c:3,g:3' ? ' (Max / Flagship)' : value === 'v:1,c:1,g:1' ? ' (Low / Budget)' : '';
+    document.getElementById('deviceLevelBadge').textContent = value + suffix;
+    return value;
+  }
+
+  function getDeviceLevelString() {
+    return `v:1,c:${document.getElementById('cpuSlider').value},g:${document.getElementById('gpuSlider').value}`;
+  }
+
+  function setDeviceLevelFromString(str) {
+    const mC = /c:([1-3])/.exec(str || '');
+    const mG = /g:([1-3])/.exec(str || '');
+    document.getElementById('cpuSlider').value = mC ? mC[1] : '3';
+    document.getElementById('gpuSlider').value = mG ? mG[1] : '3';
+    updateLevelSlidersUI();
+  }
+
+  const tonalPalettes = {
+    material: ['#d8f3f8','#a4dce6','#004f58','#b0bec5','#cfd8dc','#90a4ae','#37474f','#263238','#1c2529','#101618'],
+    teal:     ['#b2ebf2','#80deea','#006064','#b0bec5','#cfd8dc','#80cbc4','#37474f','#263238','#1c2529','#101618'],
+    blue:     ['#d3e3fd','#a8c7fa','#0842a0','#b7c6db','#d4e0ef','#82b1ff','#35455c','#233044','#172130','#0e141f'],
+    purple:   ['#eaddff','#d0bcff','#4f378b','#c9c1db','#e4def2','#b388ff','#463d5c','#312942','#211b2e','#14101c'],
+    burgundy: ['#ffd9e4','#ffb1c8','#74123e','#d9bfc6','#f2dce2','#f48fb1','#593842','#3f262e','#2b181f','#1a0d12'],
+    orange:   ['#ffdbca','#ffb68f','#773200','#d9c4b8','#f2e1d7','#ff9e40','#593f30','#3f2c21','#2b1d15','#1a110c'],
+    yellow:   ['#ffe16d','#e6c44d','#564500','#d4cca8','#ede6c8','#ffd54f','#524b2e','#3b351e','#282413','#18150a'],
+    green:    ['#a3f6b3','#87d999','#005321','#b9ccb9','#d6e6d6','#69f0ae','#334d37','#223625','#162418','#0c140d'],
+    sky:      ['#cbe6ff','#89ceff','#004b70','#b5c7d6','#d2e2ef','#40c4ff','#314759','#203240','#15222b','#0c141a']
+  };
+
+  function hexToRgb(hex) {
+    const clean = hex.replace('#', '');
+    const n = parseInt(clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function rgbToHex(r, g, b) {
+    return '#' + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+  }
+  function mixHex(a, b, t) {
+    const [r1, g1, b1] = hexToRgb(a), [r2, g2, b2] = hexToRgb(b);
+    return rgbToHex(r1 + (r2 - r1) * t, g1 + (g2 - g1) * t, b1 + (b2 - b1) * t);
+  }
+
+  let state = {
+    lang: localStorage.getItem('ahe_lang') || 'uk',
+    theme: localStorage.getItem('vec_theme') || 'dark',
+    accent: localStorage.getItem('vec_accent') || 'material',
+    customColor: localStorage.getItem('vec_custom_color') || '#4fd8eb',
+    amoled: localStorage.getItem('vec_amoled') === 'true',
+    surface: localStorage.getItem('vec_surface') || 'maze'
+  };
+
+  function openVectorSettings() { document.getElementById('vectorSheet').classList.add('open'); }
+  function closeVectorSettings() { document.getElementById('vectorSheet').classList.remove('open'); }
+  function cycleLanguage() { setLanguage(LANG_ORDER[(LANG_ORDER.indexOf(state.lang) + 1) % LANG_ORDER.length]); }
+
+  function setLanguage(lang) {
+    state.lang = lang;
+    localStorage.setItem('ahe_lang', lang);
+    document.documentElement.lang = lang;
+    document.getElementById('langCycleBtn').textContent = lang.toUpperCase();
+    document.getElementById('statusLabel').textContent = i18n[lang].status_active;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (i18n[lang]?.[k]) el.textContent = i18n[lang][k];
+    });
+  }
+
+  function applyCustomAccent(hex, isDark) {
+    const root = document.documentElement.style, [r, g, b] = hexToRgb(hex);
+    if (isDark) {
+      root.setProperty('--primary', hex); root.setProperty('--on-primary', '#062429');
+      root.setProperty('--primary-container', mixHex(hex, '#000000', 0.58));
+      root.setProperty('--on-primary-container', mixHex(hex, '#ffffff', 0.72));
+      root.setProperty('--header-bg', mixHex(hex, '#0b191d', 0.65));
+      root.setProperty('--header-text', mixHex(hex, '#ffffff', 0.78));
+      root.setProperty('--particle', `rgba(${r},${g},${b},0.28)`);
+    } else {
+      root.setProperty('--primary', mixHex(hex, '#000000', 0.42)); root.setProperty('--on-primary', '#ffffff');
+      root.setProperty('--primary-container', mixHex(hex, '#ffffff', 0.68));
+      root.setProperty('--on-primary-container', mixHex(hex, '#000000', 0.78));
+      root.setProperty('--header-bg', mixHex(hex, '#ffffff', 0.58));
+      root.setProperty('--header-text', mixHex(hex, '#000000', 0.82));
+      root.setProperty('--particle', `rgba(${r},${g},${b},0.34)`);
+    }
+  }
+  function clearCustomAccent() {
+    ['--primary','--on-primary','--primary-container','--on-primary-container','--header-bg','--header-text','--particle']
+      .forEach(p => document.documentElement.style.removeProperty(p));
+  }
+
+  function applyState() {
+    const html = document.documentElement;
+    const isDark = state.theme === 'auto' ? window.matchMedia('(prefers-color-scheme: dark)').matches : state.theme === 'dark';
+    html.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    html.setAttribute('data-accent', state.accent);
+    html.setAttribute('data-amoled', String(state.amoled));
+    if (state.accent === 'custom') applyCustomAccent(state.customColor, isDark); else clearCustomAccent();
+    document.querySelectorAll('#themeGroup .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === state.theme));
+    document.querySelectorAll('#accentGrid .color-dot').forEach(b => b.classList.toggle('active', b.dataset.accent === state.accent));
+    document.querySelectorAll('#surfaceChips .chip-btn').forEach(b => b.classList.toggle('active', b.dataset.surface === state.surface));
+    document.getElementById('amoledSwitch').classList.toggle('on', state.amoled);
+    const palette = state.accent === 'custom'
+      ? [0.82,0.68,0.54,0.42,0.3,0.2,0.14,0.09,0.05,0.02].map(t => mixHex(state.customColor, '#0b1012', t))
+      : (tonalPalettes[state.accent] || tonalPalettes.material);
+    document.getElementById('tonalStrip').innerHTML = palette.map(c => `<div style="background:${c}"></div>`).join('');
+    initCanvasEffect();
+  }
+
+  function setTheme(v) { state.theme = v; localStorage.setItem('vec_theme', v); applyState(); }
+  function setAccent(v) { state.accent = v; localStorage.setItem('vec_accent', v); applyState(); }
+  function setCustomColor(hex) { state.customColor = hex; state.accent = 'custom'; localStorage.setItem('vec_custom_color', hex); localStorage.setItem('vec_accent', 'custom'); applyState(); }
+  function toggleAmoled() { state.amoled = !state.amoled; localStorage.setItem('vec_amoled', String(state.amoled)); applyState(); }
+  function setSurface(v) { state.surface = v; localStorage.setItem('vec_surface', v); applyState(); }
+
+  const canvas = document.getElementById('headerCanvas'), ctx = canvas.getContext('2d');
+  let animId = null;
+  function resizeCanvas() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = canvas.offsetWidth * dpr; canvas.height = canvas.offsetHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resizeCanvas);
+
+  function initCanvasEffect() {
+    if (animId) cancelAnimationFrame(animId);
+    resizeCanvas();
+    const w = canvas.offsetWidth, h = canvas.offsetHeight;
+    ctx.clearRect(0, 0, w, h);
+    if (state.surface === 'static') return;
+    const getColor = () => getComputedStyle(document.documentElement).getPropertyValue('--particle').trim();
+
+    if (state.surface === 'snow') {
+      const flakes = Array.from({ length: 32 }, () => ({ x: Math.random()*w, y: Math.random()*h, r: 4+Math.random()*5, vy: 0.4+Math.random()*0.7, vx: (Math.random()-0.5)*0.4, rot: Math.random()*Math.PI }));
+      const loop = () => {
+        ctx.clearRect(0, 0, w, h); ctx.strokeStyle = getColor(); ctx.lineWidth = 1.2;
+        flakes.forEach(f => { f.y += f.vy; f.x += f.vx; f.rot += 0.008; if (f.y > h+10) { f.y = -10; f.x = Math.random()*w; } ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.rot); ctx.beginPath(); for (let i=0;i<3;i++){ctx.rotate(Math.PI/3);ctx.moveTo(-f.r,0);ctx.lineTo(f.r,0);} ctx.stroke(); ctx.restore(); });
+        animId = requestAnimationFrame(loop);
+      }; loop();
+    }
+    if (state.surface === 'maze') {
+      const step = 36, cols = Math.ceil(w/step)+1, rows = Math.ceil(h/step)+1;
+      const grid = Array.from({ length: rows }, () => Array.from({ length: cols }, () => Math.random() > 0.5));
+      let pulse = { x: 0, y: 0, progress: 0 };
+      const loop = () => {
+        ctx.clearRect(0, 0, w, h); ctx.strokeStyle = getColor(); ctx.lineWidth = 1.5; ctx.beginPath();
+        for (let r=0;r<rows;r++) for (let c=0;c<cols;c++){ const x=c*step,y=r*step; if(grid[r][c]){ctx.moveTo(x,y);ctx.lineTo(x+step,y);}else{ctx.moveTo(x,y);ctx.lineTo(x,y+step);} }
+        ctx.stroke(); pulse.progress += 0.03; if (pulse.progress>=1){pulse.progress=0;pulse.x=(pulse.x+1)%cols;if(pulse.x===0)pulse.y=(pulse.y+1)%rows;}
+        ctx.fillStyle = getColor(); ctx.beginPath(); ctx.arc((pulse.x+pulse.progress)*step, pulse.y*step, 4, 0, Math.PI*2); ctx.fill();
+        animId = requestAnimationFrame(loop);
+      }; loop();
+    }
+    if (state.surface === 'circuit') {
+      const lines = Array.from({ length: 7 }, (_, i) => ({ y: 16+i*22, offset: Math.random()*200, speed: 0.6+Math.random()*0.6 }));
+      const loop = () => {
+        ctx.clearRect(0, 0, w, h); const col = getColor(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 1.4;
+        lines.forEach(l => { l.offset=(l.offset+l.speed)%w; ctx.beginPath(); ctx.moveTo(0,l.y); for(let x=0;x<w;x+=48)ctx.lineTo(x+24,l.y+(((x/48)%2===0)?0:10)); ctx.stroke(); ctx.beginPath(); ctx.arc(l.offset,l.y+4,3.5,0,Math.PI*2); ctx.fill(); });
+        animId = requestAnimationFrame(loop);
+      }; loop();
+    }
+    if (state.surface === 'matrix') {
+      const fontSize = 13, cols = Math.floor(w/fontSize), drops = Array.from({ length: cols }, () => Math.random()*-20);
+      const chars = '01ABCDEF<>/{}'; let frame = 0;
+      const loop = () => {
+        frame++; if (frame%3===0){ ctx.clearRect(0,0,w,h); ctx.fillStyle=getColor(); ctx.font=`${fontSize}px monospace`; for(let i=0;i<drops.length;i++){ctx.fillText(chars[Math.floor(Math.random()*chars.length)],i*fontSize,drops[i]*fontSize);if(drops[i]*fontSize>h&&Math.random()>0.96)drops[i]=0;drops[i]++;} }
+        animId = requestAnimationFrame(loop);
+      }; loop();
+    }
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(window.tt); window.tt = setTimeout(() => t.classList.remove('show'), 2400);
+  }
+
+  function execShell(cmd) {
+    return new Promise((res, rej) => {
+      if (typeof ksu === 'undefined' || typeof ksu.exec !== 'function') {
+        showToast(i18n[state.lang].no_ksu);
+        rej('No KSU');
+        return;
+      }
+      const cb = 'cb' + Date.now() + '' + Math.floor(Math.random() * 10000);
+      window[cb] = (e, out, err) => { delete window[cb]; e === 0 ? res(out) : rej(err || e); };
+      ksu.exec(cmd, '{}', cb);
+    });
+  }
+
+  function loadConfig() {
+    execShell(`cat ${CONFIG_PATH} 2>/dev/null || true`).then(out => {
+      const cfg = { DEVICE_LEVEL:'v:1,c:3,g:3', WINDOW_BLUR:'1', HIGH_END:'1', AOD_ENABLE:'0', SUPER_WALLPAPER:'1', CAM_PRO:'1', UNLOCK_FPS:'1', FAST_CHARGE:'1', RICH_HAPTICS:'1' };
+      out.split('\n').forEach(line => {
+        const cl = line.trim(); if (!cl || cl.startsWith('#')) return;
+        const idx = cl.indexOf('='); if (idx > -1) cfg[cl.slice(0, idx).trim()] = cl.slice(idx+1).trim().replace(/^["']|["']$/g, '');
+      });
+      setDeviceLevelFromString(cfg.DEVICE_LEVEL);
+      document.getElementById('blurToggle').checked = cfg.WINDOW_BLUR === '1';
+      document.getElementById('highEndToggle').checked = cfg.HIGH_END === '1';
+      document.getElementById('aodToggle').checked = cfg.AOD_ENABLE === '1';
+      document.getElementById('wallToggle').checked = cfg.SUPER_WALLPAPER === '1';
+      document.getElementById('camToggle').checked = cfg.CAM_PRO === '1';
+      document.getElementById('fpsToggle').checked = cfg.UNLOCK_FPS === '1';
+      document.getElementById('chgToggle').checked = cfg.FAST_CHARGE === '1';
+      document.getElementById('hapToggle').checked = cfg.RICH_HAPTICS === '1';
+    }).catch(() => {});
+  }
+
+  function saveAndApply(reason = 'config') {
+    const c =
+      `DEVICE_LEVEL="${getDeviceLevelString()}"\n` +
+      `WINDOW_BLUR=${document.getElementById('blurToggle').checked ? 1 : 0}\n` +
+      `HIGH_END=${document.getElementById('highEndToggle').checked ? 1 : 0}\n` +
+      `AOD_ENABLE=${document.getElementById('aodToggle').checked ? 1 : 0}\n` +
+      `SUPER_WALLPAPER=${document.getElementById('wallToggle').checked ? 1 : 0}\n` +
+      `CAM_PRO=${document.getElementById('camToggle').checked ? 1 : 0}\n` +
+      `UNLOCK_FPS=${document.getElementById('fpsToggle').checked ? 1 : 0}\n` +
+      `FAST_CHARGE=${document.getElementById('chgToggle').checked ? 1 : 0}\n` +
+      `RICH_HAPTICS=${document.getElementById('hapToggle').checked ? 1 : 0}\n`;
+
+    appendShLog(`write ${CONFIG_PATH} [${reason}] -> ${c.replace(/\n/g, '; ')}`);
+    appendShLog(`sh ${MOD_DIR}/service.sh`);
+
+    const b64 = btoa(unescape(encodeURIComponent(c)));
+    execShell(`printf '%s' '${b64}' | base64 -d > ${CONFIG_PATH} && sh ${MOD_DIR}/service.sh`)
+      .then(() => showToast(i18n[state.lang].saved))
+      .catch(() => {});
+  }
+
+  ['cpu', 'gpu'].forEach(key => {
+    const input = document.getElementById(key + 'Slider');
+    const wrap = document.getElementById(key + 'SliderWrap');
+    input.addEventListener('input', updateLevelSlidersUI);
+    input.addEventListener('change', () => saveAndApply(key.toUpperCase() + '_LEVEL'));
+    input.addEventListener('pointerdown', () => wrap.classList.add('dragging'));
+    window.addEventListener('pointerup', () => wrap.classList.remove('dragging'));
+  });
+
+  updateLevelSlidersUI();
+  renderLogs();
+  document.getElementById('customColorPicker').value = state.customColor;
+  setLanguage(state.lang);
+  applyState();
+
+  ['blurToggle','highEndToggle','aodToggle','wallToggle','camToggle','fpsToggle','chgToggle','hapToggle']
+    .forEach(id => document.getElementById(id).addEventListener('change', () => saveAndApply(id)));
+
+  document.getElementById('softRebootBtn').addEventListener('click', () => {
+    showToast(i18n[state.lang].restarting_ui);
+    appendShLog('pkill -f com.android.systemui');
+    execShell('pkill -f com.android.systemui').catch(() => {});
+  });
+
+  document.getElementById('rebootBtn').addEventListener('click', () => {
+    if (confirm(i18n[state.lang].confirm_reboot)) {
+      showToast(i18n[state.lang].rebooting);
+      appendShLog('svc power reboot || reboot');
+      execShell('svc power reboot || reboot').catch(() => {});
+    }
+  });
+
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    if (state.theme === 'auto') applyState();
+  });
+
+  loadConfig();
+</script>
+</body>
+</html>
