@@ -19,7 +19,7 @@
 
 ## Compatibility
 
-**AlwaysHigh-endocked** targets modern Android builds and OEM skins up to the latest **HyperOS 4 (Android 17)** and **Android 18** (exact support depends on your ROM, kernel, and HAL hooks).
+**AlwaysHigh-endocked** Requires **HyperOS 1 (Android 14), up to HyperOS 4 (Android 17)** and **IT'S ONLY FOR MIUI-cored ROMs** (exact support depends on your ROM code (XXXMIXM), kernel version, system mount mode and HAL)
 
 > [!TIP]
 > Depending on your KernelSU / KernelSU Next setup and mount backend, the module may require a proper mount layer:
